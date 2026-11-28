@@ -1,4 +1,4 @@
-﻿namespace DonationHub.Api.Shared;
+﻿namespace exam_system.Shared.EndpointResponse;
 
 public class EndpointResponse
 {

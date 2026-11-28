@@ -1,7 +1,7 @@
-﻿using DonationHub.Application.Shared.ResultPattern;
+﻿using exam_system.Shared.RequestResponseResult;
 
 
-namespace DonationHub.Api.Shared;
+namespace exam_system.Shared.EndpointResponse;
 
 public static class ResultMapper
 {
