@@ -1,11 +1,15 @@
-using System.Reflection;
+using exam_system.Common.Extensions;
+using exam_system.Persistence;
 using FluentValidation;
 using MediatR;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddPersistenceServices(builder.Configuration);
+
 builder.Services.AddSwaggerGen();
 builder.Services.AddMediatR(Assembly.GetExecutingAssembly());
 builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
@@ -17,7 +21,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+await app.ApplyMigration();
 app.MapControllers();
 
 app.Run();
