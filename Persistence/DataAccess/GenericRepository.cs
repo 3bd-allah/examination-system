@@ -17,8 +17,14 @@ public sealed class GenericRepository<TEntity> : IGenericRepository<TEntity>
     public async Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
         await _entities.FindAsync(id);
 
-    public async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default) =>
-        await _entities.ToListAsync(cancellationToken);
+    public IQueryable<TEntity> GetAllAsync(bool withNoTracking = true, CancellationToken cancellationToken = default)
+    {
+        var query = _entities.AsQueryable();
+        if (withNoTracking)
+            query = query.AsNoTracking();
+
+        return query;
+    }
 
     public async Task AddAsync(TEntity entity, CancellationToken cancellationToken = default) =>
        await _entities.AddAsync(entity, cancellationToken);
