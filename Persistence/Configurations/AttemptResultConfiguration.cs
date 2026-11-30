@@ -1,4 +1,5 @@
 using exam_system.Domain.Entities.Attempts;
+using exam_system.Domain.Entities.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -23,13 +24,13 @@ internal class AttemptResultConfiguration : IEntityTypeConfiguration<AttemptResu
                .HasForeignKey(r => r.QuestionId)
                .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<AnswerOption>()
+        builder.HasOne<Option>()
                .WithMany()
                .HasForeignKey(r => r.StudentAnswerOptionId)
                .IsRequired(false)
                .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasOne<AnswerOption>()
+        builder.HasOne<Option>()
                .WithMany()
                .HasForeignKey(r => r.CorrectAnswerOptionId)
                .IsRequired(false)

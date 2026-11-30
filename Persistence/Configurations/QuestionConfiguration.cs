@@ -17,16 +17,16 @@ internal class QuestionConfiguration : IEntityTypeConfiguration<Question>
         builder.Property(q => q.Explanation)
                .HasMaxLength(2000);
 
+        builder.Property(q => q.CreatedAt)
+               .IsRequired();
+
+        builder.Property(q => q.UpdatedAt)
+               .IsRequired();
+
         builder.Property(q => q.IsDeleted)
                .HasDefaultValue(false);
 
-        builder.Property(q => q.OrderIndex)
-               .IsRequired();
-
-        builder.HasOne(q => q.Quiz)
-               .WithMany()
-               .HasForeignKey(q => q.QuizId)
-               .OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(q => q.IsDeleted);
 
         builder.HasQueryFilter(q => !q.IsDeleted);
     }

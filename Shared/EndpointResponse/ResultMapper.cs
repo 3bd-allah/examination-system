@@ -1,6 +1,4 @@
 ﻿using exam_system.Shared.RequestResponseResult;
-
-
 namespace exam_system.Shared.EndpointResponse;
 
 public static class ResultMapper
@@ -13,9 +11,9 @@ public static class ResultMapper
         ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
         ErrorType.Forbidden => StatusCodes.Status403Forbidden,
         ErrorType.Failure => StatusCodes.Status500InternalServerError,
-        ErrorType.PayloadTooLarge => StatusCodes.Status413PayloadTooLarge,
-        ErrorType.UnprocessableEntity =>  StatusCodes.Status422UnprocessableEntity,
-        ErrorType.TooManyRequests => StatusCodes.Status429TooManyRequests,
+        //ErrorType.PayloadTooLarge => StatusCodes.Status413PayloadTooLarge,
+        //ErrorType.UnprocessableEntity =>  StatusCodes.Status422UnprocessableEntity,
+        //ErrorType.TooManyRequests => StatusCodes.Status429TooManyRequests,
         _ => StatusCodes.Status500InternalServerError
     };
 
