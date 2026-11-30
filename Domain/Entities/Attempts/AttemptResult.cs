@@ -1,10 +1,11 @@
 ﻿using exam_system.Domain.Common;
 using exam_system.Domain.Entities.Questions;
 using exam_system.Domain.Entities.Quizzes;
+using exam_system.Domain.Interfaces;
 
 namespace exam_system.Domain.Entities.Attempts
 {
-    public class AttemptResult : BaseEntity<Guid>
+    public class AttemptResult : BaseEntity, ISoftDeletable
     {
 
         public Guid AttemptId { get; set; }
@@ -17,5 +18,7 @@ namespace exam_system.Domain.Entities.Attempts
 
         public QuizAttempt QuizAttempt { get; set; } = null!;
         public Question Question { get; set; } = null!;
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedAt { get; set; }
     }
 }

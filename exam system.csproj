@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>exam_system</RootNamespace>
+    <UserSecretsId>086b5e16-4c94-4c4c-afc4-dc76d18e4f1b</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

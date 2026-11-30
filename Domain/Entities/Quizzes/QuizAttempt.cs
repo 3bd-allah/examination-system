@@ -2,10 +2,11 @@
 using exam_system.Domain.Common;
 using exam_system.Domain.Entities.Attempts;
 using exam_system.Domain.Entities.Identity;
+using exam_system.Domain.Interfaces;
 
 namespace exam_system.Domain.Entities.Quizzes
 {
-    public class QuizAttempt : BaseEntity<Guid>
+    public class QuizAttempt : BaseEntity, ISoftDeletable
     {
         public Guid QuizId { get; set; }
         public Guid StudentId { get; set; } = default!;
@@ -19,6 +20,7 @@ namespace exam_system.Domain.Entities.Quizzes
         public Quiz Quiz { get; set; } = default!;
         public ApplicationUser Student { get; set; } = default!;
         public ICollection<AttemptAnswer> AttemptAnswers { get; set; } = new HashSet<AttemptAnswer>();
-
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedAt { get; set; }
     }
 }

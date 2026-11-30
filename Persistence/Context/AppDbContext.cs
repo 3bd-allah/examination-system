@@ -4,14 +4,13 @@ using exam_system.Domain.Entities.Identity;
 using exam_system.Domain.Entities.Options;
 using exam_system.Domain.Entities.Questions;
 using exam_system.Domain.Entities.Quizzes;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
 namespace exam_system.Persistence.Context;
 
-public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
+public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
 {
 
     public AppDbContext(DbContextOptions<AppDbContext> options)
@@ -35,4 +34,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
     public DbSet<QuizQuestion> QuizQuestions => Set<QuizQuestion>();
     public DbSet<QuestionOption> QuestionOptions => Set<QuestionOption>();
+    public DbSet<OtpCode> OtpCodes=> Set<OtpCode>();
+
+
+
 }

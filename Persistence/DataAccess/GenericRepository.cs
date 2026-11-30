@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace exam_system.Persistence.DataAccess;
 
 public sealed class GenericRepository<TEntity> : IGenericRepository<TEntity>
-    where TEntity : SoftDeletableEntity
+    where TEntity : BaseEntity
 {
     private readonly DbSet<TEntity> _entities;
 
@@ -17,6 +17,13 @@ public sealed class GenericRepository<TEntity> : IGenericRepository<TEntity>
     public async Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await GetByIdAsync(new object[] { id },cancellationToken);
+    }
+
+    public async Task<TEntity?> GetByIdAsync(object[] keyValues, CancellationToken cancellationToken = default)
+    {
+        var entity = await _entities.FindAsync(keyValues, cancellationToken);
+
+        return entity;
     }
 
     public IQueryable<TEntity> GetAllAsync(bool withNoTracking = true, CancellationToken cancellationToken = default)
@@ -33,23 +40,11 @@ public sealed class GenericRepository<TEntity> : IGenericRepository<TEntity>
 
     public void Update(TEntity entity)
     {
-        entity.UpdatedAt = DateTime.UtcNow;
         _entities.Update(entity);
     }
     public void Delete(TEntity entity)
     {
-        var now = DateTime.UtcNow;
-
-        entity.IsDeleted = true;
-        entity.DeletedAt = now;
-        entity.UpdatedAt = now;
-
         _entities.Update(entity);
     }
-    public async Task<TEntity?> GetByIdAsync(object[] keyValues,CancellationToken cancellationToken = default)
-    {
-        var entity = await _entities.FindAsync(keyValues,cancellationToken);
-
-        return entity is null || entity.IsDeleted? null :entity;
-    }
+    
 }
