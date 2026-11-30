@@ -1,6 +1,7 @@
 using exam_system.Domain.Entities.Attempts;
 using exam_system.Domain.Entities.Diplomas;
 using exam_system.Domain.Entities.Identity;
+using exam_system.Domain.Entities.Options;
 using exam_system.Domain.Entities.Questions;
 using exam_system.Domain.Entities.Quizzes;
 using Microsoft.AspNetCore.Identity;
@@ -24,7 +25,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
         base.OnModelCreating(builder);
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
     }
-    public DbSet<AnswerOption> AnswerOptions => Set<AnswerOption>();
+    public DbSet<Option> Options => Set<Option>();
     public DbSet<AttemptAnswer> AttemptAnswers => Set<AttemptAnswer>();
     public DbSet<AttemptResult> AttemptResults => Set<AttemptResult>();
     public DbSet<Diploma> Diplomas => Set<Diploma>();
@@ -32,7 +33,6 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<Question> Questions => Set<Question>();
     public DbSet<Quiz> Quizzes => Set<Quiz>();
     public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
-
-
-
+    public DbSet<QuizQuestion> QuizQuestions => Set<QuizQuestion>();
+    public DbSet<QuestionOption> QuestionOptions => Set<QuestionOption>();
 }
