@@ -20,8 +20,8 @@ namespace exam_system.Domain.Entities.Identity
 
         public AccountStatus Status { get; set; } = AccountStatus.Pending;
 
-        public DateTime UpdatedAt { get; set; }
-        public DateTime DeletedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
+        public DateTime? DeletedAt { get; set; }
         public bool IsDeleted { get; set; }
     }
 }
