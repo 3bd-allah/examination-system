@@ -1,24 +1,26 @@
-﻿using exam_system.Features.Shared.RequestResponseResult;
+﻿using exam_system.Common.Abstractions;
+using exam_system.Common.Messaging;
+using exam_system.Features.Shared.RequestResponseResult;
 using exam_system.Persistence.Context;
 using MediatR;
 
 namespace exam_system.Common.Behaviors
 {
-    public class TransactionBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
-    where TRequest : IRequest<TResponse>
+    public class TransactionBehavior<TRequest, TResponse> 
+        : IPipelineBehavior<TRequest, TResponse>
+            where TRequest : ITransaction<TResponse>
+            where TResponse : RequestResponse, IRequestResponse<TResponse>
     {
         private readonly AppDbContext _dbContext;
+        private readonly ITransactionContext _transcationContext;
 
-        public TransactionBehavior(AppDbContext dbContext)
+        public TransactionBehavior(AppDbContext dbContext, ITransactionContext transactionContext)
         {
             _dbContext = dbContext;
+            _transcationContext = transactionContext;
         }
         public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
         {
-            if (request is not ITransactionalRequest)
-            {
-                return await next();
-            }
 
             if (_dbContext.Database.CurrentTransaction is not null)
             {
@@ -28,6 +30,8 @@ namespace exam_system.Common.Behaviors
             await using var transaction =
                 await _dbContext.Database
                     .BeginTransactionAsync(cancellationToken);
+
+            _transcationContext.HasActiveTransaction = true;
 
             try
             {
@@ -62,6 +66,11 @@ namespace exam_system.Common.Behaviors
 
                 throw;
             }
+            finally
+            {
+                _transcationContext.HasActiveTransaction = false;
+            }
+
         }
     }
 }
